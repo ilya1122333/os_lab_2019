@@ -147,7 +147,7 @@ int main(int argc, char **argv) {
           // use files here
 
           char filename[256];
-          sprintf(filename, "tmp_data_%d.txt", i); // Уникальное имя файла для каждого процесса
+          sprintf(filename, "tmp_data_%d.txt", i);
           FILE *fp = fopen(filename, "w");
           if (fp) {
             fprintf(fp, "%d %d\n", local_min_max.min, local_min_max.max);
@@ -156,14 +156,13 @@ int main(int argc, char **argv) {
 
         } else {
           // use pipe here
-          close(pipefd[0]); // Закрываем конец для чтения в дочернем процессе
+          close(pipefd[0]); 
           write(pipefd[1], &local_min_max, sizeof(struct MinMax));
-          close(pipefd[1]); // Закрываем конец для записи после отправки данных
-
+          close(pipefd[1]);
         }
         return 0;
       } else {
-        // Запоминаем PID созданного процесса в родителе
+        
         child_pids[i] = child_pid;
         active_child_processes += 1;
       }
@@ -174,7 +173,6 @@ int main(int argc, char **argv) {
     }
   }
 
-  // Закрываем конец для записи в родительском процессе, если используются пайпы
   if (!with_files) {
       close(pipefd[1]); 
   }
@@ -189,15 +187,12 @@ int main(int argc, char **argv) {
         printf("\nTimeout %d seconds reached! Sending SIGKILL to children...\n", timeout);
         for (int i = 0; i < pnum; i++) {
           if (child_pids[i] > 0) {
-            kill(child_pids[i], SIGKILL); // Убиваем оставшиеся процессы
+            kill(child_pids[i], SIGKILL);
           }
         }
-        // Не выходим из цикла, так как убитые процессы нужно собрать с помощью wait
       }
     } else {
-      // Какой-то процесс завершился (сам или был убит)
       active_child_processes -= 1;
-      // Находим его в массиве и отмечаем как 0 (завершен)
       for (int i = 0; i < pnum; i++) {
         if (child_pids[i] == pid) {
           child_pids[i] = 0;

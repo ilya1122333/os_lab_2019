@@ -3,17 +3,24 @@
 
 void RevertString(char *str)
 {
-	int left = 0;
-    int right = strlen(str) - 1;
+	// int left = 0;
+    int n = strlen(str);
 
-    while (left < right) {
-        char temp = str[left];
-        str[left] = str[right];
-        str[right] = temp;
-
-        left++;
-        right--;
+    for (int i=0; i<n/2; i++) {
+        char temp = str[i];
+        str[i] = str[n-i-1];
+        str[n-i-1] = temp;
     }
+
+
+    // while (left < right) {
+    //     char temp = str[left];
+    //     str[left] = str[right];
+    //     str[right] = temp;
+
+    //     left++;
+    //     right--;
+    // }
 	// your code here
 }
 

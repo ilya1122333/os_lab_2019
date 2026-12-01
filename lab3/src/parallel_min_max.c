@@ -127,7 +127,7 @@ int main(int argc, char **argv) {
           // use files here
 
           char filename[256];
-          sprintf(filename, "tmp_data_%d.txt", i); // Уникальное имя файла для каждого процесса
+          sprintf(filename, "tmp_data_%d.txt", i);
           FILE *fp = fopen(filename, "w");
           if (fp) {
             fprintf(fp, "%d %d\n", local_min_max.min, local_min_max.max);
@@ -136,9 +136,9 @@ int main(int argc, char **argv) {
 
         } else {
           // use pipe here
-          close(pipefd[0]); // Закрываем конец для чтения в дочернем процессе
+          close(pipefd[0]);
           write(pipefd[1], &local_min_max, sizeof(struct MinMax));
-          close(pipefd[1]); // Закрываем конец для записи после отправки данных
+          close(pipefd[1]);
 
         }
         return 0;
@@ -150,7 +150,6 @@ int main(int argc, char **argv) {
     }
   }
 
-  // Закрываем конец для записи в родительском процессе, если используются пайпы
   if (!with_files) {
       close(pipefd[1]); 
   }

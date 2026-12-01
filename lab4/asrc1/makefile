@@ -2,7 +2,7 @@ CC=gcc
 CFLAGS=-I.
 LDFLAGS=-pthread
 
-all : parallel_min_max process_memory parallel_sum
+all : parallel_min_max process_memory parallel_sum find
 
 process_memory: process_memory.c
 	$(CC) -o process_memory process_memory.c $(CFLAGS)
